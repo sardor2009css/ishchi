@@ -1,0 +1,200 @@
+import { AVATARS, WORKER_IMG, d, F } from './constants.js'
+
+export const SEED_WORKERS = [
+  {
+    id: 'w1', role: 'worker', full_name: 'Aziz Karimov',
+    phone: '+998 90 123 45 67', telegram_username: 'aziz_karimov',
+    avatar_url: AVATARS.m1, created_at: d(40),
+    category_ids: [1, 11], experience_years: 8, daily_rate: 250000,
+    about: "Qurilish sohasida 8 yillik tajriba. Beton, g'isht terish, suvoq va ta'mirlash ishlarini bajaraman. Jamoa bilan ishlayman (5 kishigacha).",
+    region: 'Toshkent shahri', district: 'Chilonzor',
+    lat: 41.29, lng: 69.21, is_available: true, rating: 4.8, reviews_count: 26, verified: true,
+  },
+  {
+    id: 'w2', role: 'worker', full_name: 'Bekzod Toshmatov',
+    phone: '+998 91 234 56 78', telegram_username: 'bekzod_t',
+    avatar_url: AVATARS.m2, created_at: d(60),
+    category_ids: [2], experience_years: 5, daily_rate: 200000,
+    about: "Elektr montaj ishlari: o'tkazgich, rozetka, avtomatlar, chiroqlar. Kvartirada va uylarda elektr ishlarini sifatli qilaman.",
+    region: 'Toshkent shahri', district: 'Yunusobod',
+    lat: 41.35, lng: 69.29, is_available: true, rating: 4.9, reviews_count: 31, verified: true,
+  },
+  {
+    id: 'w3', role: 'worker', full_name: 'Sardor Aliyev',
+    phone: '+998 93 345 67 89', telegram_username: 'sardor_a',
+    avatar_url: AVATARS.m3, created_at: d(30),
+    category_ids: [3, 12], experience_years: 6, daily_rate: 220000,
+    about: "Santexnika: quvurlar, kranlar, hammom va oshxona ta'mirlash. Mijoz uyida ozoda va hurmatli ishlayman.",
+    region: 'Toshkent shahri', district: "Mirzo Ulug'bek",
+    lat: 41.32, lng: 69.3, is_available: false, rating: 4.7, reviews_count: 19, verified: true,
+  },
+  {
+    id: 'w4', role: 'worker', full_name: 'Jasur Rahimov',
+    phone: '+998 94 456 78 90', telegram_username: 'jasur_r',
+    avatar_url: AVATARS.m4, created_at: d(75),
+    category_ids: [4, 1], experience_years: 10, daily_rate: 280000,
+    about: "Bo'yoqchi va suvoqchi. Ichki/ tashqi bo'yash, silliqlash, dekorativ suvoq. Manzilga istalgan tumanga boraman.",
+    region: 'Toshkent viloyati', district: 'Olmazor',
+    lat: 41.37, lng: 69.31, is_available: true, rating: 4.6, reviews_count: 42, verified: false,
+  },
+  {
+    id: 'w5', role: 'worker', full_name: 'Otabek Nazarov',
+    phone: '+998 90 567 89 01', telegram_username: 'otabek_n',
+    avatar_url: AVATARS.m5, created_at: d(20),
+    category_ids: [5], experience_years: 7, daily_rate: 300000,
+    about: "Yuk mashinasi va Gazelle haydovchisi. Shahar ichida va viloyatlararo yuk tashish. C toifali guvohnoma.",
+    region: 'Toshkent shahri', district: 'Sergeli',
+    lat: 41.25, lng: 69.16, is_available: true, rating: 4.9, reviews_count: 55, verified: true,
+  },
+  {
+    id: 'w6', role: 'worker', full_name: "Dilshod Yo'lov",
+    phone: '+998 97 678 90 12', telegram_username: 'dilshod_y',
+    avatar_url: AVATARS.m6, created_at: d(15),
+    category_ids: [6, 11], experience_years: 3, daily_rate: 150000,
+    about: "Yuk ko'chirish, mebel yig'ish, bozorlardan yuk tashish. Kuchli va tirishqoq, katta tajribaga ega jamoa.",
+    region: 'Samarqand', district: 'Chilonzor',
+    lat: 39.65, lng: 66.96, is_available: true, rating: 4.5, reviews_count: 12, verified: false,
+  },
+  {
+    id: 'w7', role: 'worker', full_name: 'Gulnoza Abdullayeva',
+    phone: '+998 99 789 01 23', telegram_username: 'gulnoza_a',
+    avatar_url: AVATARS.w1, created_at: d(50),
+    category_ids: [8, 12], experience_years: 4, daily_rate: 120000,
+    about: "Professional tozalash xizmati. Uy, ofis, yangi qurilgan binoni tozalash. Keng tarash, gilam yuvish.",
+    region: 'Toshkent shahri', district: 'Yakkasaroy',
+    lat: 41.3, lng: 69.25, is_available: true, rating: 5.0, reviews_count: 38, verified: true,
+  },
+  {
+    id: 'w8', role: 'worker', full_name: "Bahodir Jo'rayev",
+    phone: '+998 93 890 12 34', telegram_username: 'bahodir_j',
+    avatar_url: AVATARS.m7, created_at: d(90),
+    category_ids: [9, 1], experience_years: 12, daily_rate: 320000,
+    about: "Payvandlash ishlari: metall konstruksiyalar, devorlar, chiqindi savatlari. Elektrod va argon bilan payvandlayman.",
+    region: 'Andijon', district: 'Yunusobod',
+    lat: 40.78, lng: 72.34, is_available: false, rating: 4.8, reviews_count: 47, verified: true,
+  },
+  {
+    id: 'w9', role: 'worker', full_name: 'Malika Umarova',
+    phone: '+998 90 901 23 45', telegram_username: 'malika_u',
+    avatar_url: AVATARS.w2, created_at: d(10),
+    category_ids: [10, 12], experience_years: 6, daily_rate: 180000,
+    about: "Uy oshpazi va osh tayyorlash. To'y marosimlari, oilaviy tantanalar uchun taom tayyorlayman.",
+    region: 'Buxoro', district: 'Mirobod',
+    lat: 39.77, lng: 64.42, is_available: true, rating: 4.9, reviews_count: 22, verified: false,
+  },
+  {
+    id: 'w10', role: 'worker', full_name: 'Farrux Saidov',
+    phone: '+998 91 012 34 56', telegram_username: 'farrux_s',
+    avatar_url: AVATARS.m1, created_at: d(5),
+    category_ids: [7, 12], experience_years: 5, daily_rate: 130000,
+    about: "Bog' va hovli ishlari: daraxt kesish, ko'chat ekish, maysazor parvarishi, tomorqada yordam.",
+    region: 'Toshkent viloyati', district: 'Olmazor',
+    lat: 41.4, lng: 69.4, is_available: true, rating: 4.4, reviews_count: 9, verified: false,
+  },
+]
+
+export const SEED_JOBS = [
+  {
+    id: 'j1', employer_id: 'e1', employer_name: 'Komron Rustamov',
+    employer_phone: '+998 90 555 44 33', employer_avatar: AVATARS.m6,
+    category_id: 1, title: 'Devor g\'ishtlab qurish',
+    description: "Uy qurilishi uchun 3 kishilik g'isht teruvchi jamoa kerak. Ish 10 kunlik. Materiallar tayyor.",
+    region: 'Toshkent shahri', district: 'Chilonzor',
+    lat: 41.28, lng: 69.2, price: 250000, workers_needed: 3,
+    work_date: F(1), status: 'open', created_at: d(1),
+  },
+  {
+    id: 'j2', employer_id: 'e2', employer_name: 'Nilufar Xolmatova',
+    employer_phone: '+998 93 444 33 22', employer_avatar: AVATARS.w3,
+    category_id: 2, title: 'Kvartira elektr o\'tkazgichlarini almashtirish',
+    description: "2 xonali kvartira, eski simlarni yangilash, 8 ta rozetka va 2 ta chiroq o'rnatish. Materiallar men tomondan.",
+    region: 'Toshkent shahri', district: 'Yunusobod',
+    lat: 41.36, lng: 69.28, price: 200000, workers_needed: 1,
+    work_date: F(2), status: 'open', created_at: d(0),
+  },
+  {
+    id: 'j3', employer_id: 'e3', employer_name: 'Shavkat Ergashev',
+    employer_phone: '+998 99 333 22 11', employer_avatar: AVATARS.m5,
+    category_id: 6, title: 'Uyga yangi mebel ko\'chirish',
+    description: "2 kvartiralik ko'chirish: divan, shkaf, muzlatgich. 2 kishi kerak. Ish ~4 soat.",
+    region: 'Samarqand', district: 'Yunusobod',
+    lat: 39.65, lng: 66.97, price: 120000, workers_needed: 2,
+    work_date: F(1), status: 'open', created_at: d(2),
+  },
+  {
+    id: 'j4', employer_id: 'e4', employer_name: 'Zebo Qodirova',
+    employer_phone: '+998 90 222 11 00', employer_avatar: AVATARS.w4,
+    category_id: 8, title: 'Ofisni umumiy tozalash',
+    description: "200 kv.m ofis. Har kuni ertalab 2 soatlik tozalash. Uzoq muddatli shartnoma mumkin.",
+    region: 'Toshkent shahri', district: 'Mirobod',
+    lat: 41.31, lng: 69.26, price: 100000, workers_needed: 1,
+    work_date: F(0), status: 'open', created_at: d(3),
+  },
+  {
+    id: 'j5', employer_id: 'e1', employer_name: 'Komron Rustamov',
+    employer_phone: '+998 90 555 44 33', employer_avatar: AVATARS.m6,
+    category_id: 4, title: 'Xonadon devorlarini bo\'yash',
+    description: "3 xonali uy, ichki devorlarni bo'yash. 2 ta bo'yoqchi kerak.",
+    region: 'Toshkent shahri', district: 'Shayxontohur',
+    lat: 41.33, lng: 69.22, price: 150000, workers_needed: 2,
+    work_date: F(3), status: 'in_progress', created_at: d(4),
+  },
+  {
+    id: 'j6', employer_id: 'e2', employer_name: 'Nilufar Xolmatova',
+    employer_phone: '+998 93 444 33 22', employer_avatar: AVATARS.w3,
+    category_id: 7, title: 'Hovliga mevali daraxt ekish',
+    description: "5 ta olma va 3 ta gilos ko'chatini ekish, sug'orish tizimini ulashga yordam.",
+    region: 'Toshkent viloyati', district: 'Olmazor',
+    lat: 41.42, lng: 69.42, price: 90000, workers_needed: 1,
+    work_date: F(2), status: 'open', created_at: d(0),
+  },
+  {
+    id: 'j7', employer_id: 'e3', employer_name: 'Shavkat Ergashev',
+    employer_phone: '+998 99 333 22 11', employer_avatar: AVATARS.m5,
+    category_id: 5, title: 'Mardikor bozordan yuk tashish',
+    description: "Qurilish bozoridan uyga 3 tonna quruq qurilish materialini tashish. Gazelle kerak.",
+    region: 'Andijon', district: 'Yunusobod',
+    lat: 40.78, lng: 72.35, price: 200000, workers_needed: 1,
+    work_date: F(1), status: 'closed', created_at: d(6),
+  },
+  {
+    id: 'j8', employer_id: 'e4', employer_name: 'Zebo Qodirova',
+    employer_phone: '+998 90 222 11 00', employer_avatar: AVATARS.w4,
+    category_id: 3, title: 'Hammom krani va quvurlarini almashtirish',
+    description: "Oshxonada va hammomda eskirgan kranlar va quvurlarni almashtirish. Tez va sifatli.",
+    region: 'Toshkent shahri', district: 'Yakkasaroy',
+    lat: 41.3, lng: 69.24, price: 130000, workers_needed: 1,
+    work_date: F(0), status: 'open', created_at: d(0),
+  },
+]
+
+export const SEED_APPLICATIONS = [
+  { id: 'a1', job_id: 'j1', worker_id: 'w1', status: 'pending', created_at: d(0) },
+  { id: 'a2', job_id: 'j2', worker_id: 'w2', status: 'accepted', created_at: d(0) },
+  { id: 'a3', job_id: 'j4', worker_id: 'w7', status: 'accepted', created_at: d(1) },
+  { id: 'a4', job_id: 'j5', worker_id: 'w4', status: 'accepted', created_at: d(2) },
+  { id: 'a5', job_id: 'j3', worker_id: 'w6', status: 'completed', created_at: d(5) },
+]
+
+export const SEED_REVIEWS = [
+  { id: 'r1', from_user_id: 'e1', from_name: 'Komron Rustamov', from_avatar: AVATARS.m6, to_user_id: 'w1', job_id: 'j1', rating: 5, comment: 'Ishni o\'z vaqtida va sifatli bajardi. Yana hamkorlik qilamiz!', created_at: d(1) },
+  { id: 'r2', from_user_id: 'e2', from_name: 'Nilufar Xolmatova', from_avatar: AVATARS.w3, to_user_id: 'w2', job_id: 'j2', rating: 5, comment: 'Elektr ishlarida juda malakali, hammasi toza va xavfsiz.', created_at: d(0) },
+  { id: 'r3', from_user_id: 'e4', from_name: 'Zebo Qodirova', from_avatar: AVATARS.w4, to_user_id: 'w7', job_id: 'j4', rating: 5, comment: 'Ofis har kuni porloq toza bo\'ladi. Juda mas\'uliyatli.', created_at: d(0) },
+  { id: 'r4', from_user_id: 'e1', from_name: 'Komron Rustamov', from_avatar: AVATARS.m6, to_user_id: 'w4', job_id: 'j5', rating: 4, comment: 'Yaxshi bo\'yayapti, faqat biroz sekinroq.', created_at: d(1) },
+  { id: 'r5', from_user_id: 'w1', from_name: 'Aziz Karimov', from_avatar: AVATARS.m1, to_user_id: 'e1', job_id: 'j1', rating: 5, comment: 'Ish beruvchi halol, to\'lovni kuni bilan berdi.', created_at: d(0) },
+]
+
+export const SEED_MESSAGES = [
+  { id: 'm1', from_id: 'e1', to_id: 'w1', text: 'Assalomu alaykum, devor ishiga qachon boshlasa bo\'ladi?', created_at: d(0) },
+  { id: 'm2', from_id: 'w1', to_id: 'e1', text: 'Va alaykum assalom! Ertaga tayyor bo\'lishim mumkin.', created_at: d(0) },
+  { id: 'm3', from_id: 'e2', to_id: 'w2', text: 'Elektr ishlari uchun rahmat, hammasi zo\'r bajarildi!', created_at: d(0) },
+]
+
+export const EMPLOYERS = [
+  { id: 'e1', role: 'employer', full_name: 'Komron Rustamov', phone: '+998 90 555 44 33', telegram_username: 'komron_r', avatar_url: AVATARS.m6, created_at: d(30), verified: true },
+  { id: 'e2', role: 'employer', full_name: 'Nilufar Xolmatova', phone: '+998 93 444 33 22', telegram_username: 'nilufar_x', avatar_url: AVATARS.w3, created_at: d(25), verified: true },
+  { id: 'e3', role: 'employer', full_name: 'Shavkat Ergashev', phone: '+998 99 333 22 11', telegram_username: 'shavkat_e', avatar_url: AVATARS.m5, created_at: d(20), verified: false },
+  { id: 'e4', role: 'employer', full_name: 'Zebo Qodirova', phone: '+998 90 222 11 00', telegram_username: 'zebo_q', avatar_url: AVATARS.w4, created_at: d(15), verified: true },
+]
+
+export { WORKER_IMG }
